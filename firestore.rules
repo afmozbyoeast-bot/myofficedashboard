@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (request.auth.token.email == "mukwesha9@gmail.com" || request.auth.token.email == "provincial.admin@afmoz.org");
+    }
+
+    function isAssemblyLeader(assemblyId) {
+      return isSignedIn() && exists(/databases/$(database)/documents/leaders/$(request.auth.uid)) && get(/databases/$(database)/documents/leaders/$(request.auth.uid)).data.assemblyId == assemblyId;
+    }
+
+    // Admins can do anything for now to facilitate migration
+    match /assemblies/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /leaders/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /attendance/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || isAssemblyLeader(request.resource.data.assemblyId);
+    }
+
+    match /finance/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || isAssemblyLeader(request.resource.data.assemblyId);
+    }
+
+    match /pledges/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || isAssemblyLeader(request.resource.data.assemblyId);
+    }
+
+    match /smsLogs/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /transfers/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() || isAssemblyLeader(request.resource.data.fromAssemblyId) || isAssemblyLeader(request.resource.data.toAssemblyId);
+    }
+
+    match /auditLogs/{docId} {
+      allow read: if isAdmin();
+      allow write: if isSignedIn(); // Basic logging metric
+    }
+  }
+}

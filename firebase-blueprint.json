@@ -1,0 +1,176 @@
+{
+  "entities": {
+    "assembly": {
+      "title": "Assembly",
+      "description": "Church assembly location",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "contactPerson": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "totalMembers": { "type": "number" },
+        "secretaryName": { "type": "string" },
+        "dateCreated": { "type": "string" }
+      },
+      "required": ["name", "location", "contactPerson", "contactPhone", "contactEmail", "totalMembers", "secretaryName", "dateCreated"]
+    },
+    "leader": {
+      "title": "Leader",
+      "description": "Profiles for church leaders",
+      "type": "object",
+      "properties": {
+        "assemblyId": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "emergencyContactName": { "type": "string" },
+        "emergencyContactPhone": { "type": "string" },
+        "status": { "type": "string" },
+        "dateAppointed": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["assemblyId", "name", "role", "email", "phone", "address", "emergencyContactName", "emergencyContactPhone", "status", "dateAppointed"]
+    },
+    "attendanceRecord": {
+      "title": "Attendance Record",
+      "description": "Weekly service attendance",
+      "type": "object",
+      "properties": {
+        "assemblyId": { "type": "string" },
+        "date": { "type": "string" },
+        "maleCount": { "type": "number" },
+        "femaleCount": { "type": "number" },
+        "youthCount": { "type": "number" },
+        "childrenCount": { "type": "number" },
+        "total": { "type": "number" },
+        "checkedInOnlineCount": { "type": "number" },
+        "submittedBy": { "type": "string" },
+        "submittedAt": { "type": "string" }
+      },
+      "required": ["assemblyId", "date", "maleCount", "femaleCount", "youthCount", "childrenCount", "total", "checkedInOnlineCount", "submittedBy", "submittedAt"]
+    },
+    "financeRecord": {
+      "title": "Finance Record",
+      "description": "Monthly financial ledger",
+      "type": "object",
+      "properties": {
+        "assemblyId": { "type": "string" },
+        "month": { "type": "string" },
+        "tithes": { "type": "number" },
+        "nssa": { "type": "number" },
+        "ftwf": { "type": "number" },
+        "council": { "type": "number" },
+        "stationery": { "type": "number" },
+        "trials": { "type": "number" },
+        "otherIncomes": { "type": "array" },
+        "totalIncome": { "type": "number" },
+        "calculatedProvinceTithes": { "type": "number" },
+        "provinceRemitted": { "type": "boolean" },
+        "provinceRemitDate": { "type": "string" },
+        "nationalRemitted": { "type": "boolean" },
+        "nationalRemitDate": { "type": "string" },
+        "expenses": { "type": "array" },
+        "submittedBy": { "type": "string" },
+        "submittedAt": { "type": "string" }
+      },
+      "required": ["assemblyId", "month", "tithes", "nssa", "ftwf", "council", "stationery", "trials", "totalIncome", "calculatedProvinceTithes", "provinceRemitted", "nationalRemitted", "submittedBy", "submittedAt"]
+    },
+    "pledge": {
+      "title": "Pledge",
+      "description": "Member financial pledges",
+      "type": "object",
+      "properties": {
+        "assemblyId": { "type": "string" },
+        "memberName": { "type": "string" },
+        "campaignName": { "type": "string" },
+        "targetAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "datePledged": { "type": "string" },
+        "dueDate": { "type": "string" }
+      },
+      "required": ["assemblyId", "memberName", "campaignName", "targetAmount", "paidAmount", "datePledged", "dueDate"]
+    },
+    "smsLog": {
+      "title": "SMS Log",
+      "description": "Log of sent SMS messages",
+      "type": "object",
+      "properties": {
+        "senderRole": { "type": "string" },
+        "senderAssemblyId": { "type": "string" },
+        "recipientsType": { "type": "string" },
+        "recipientAssembliesNames": { "type": "array" },
+        "message": { "type": "string" },
+        "dateSent": { "type": "string" },
+        "status": { "type": "string" },
+        "smsCount": { "type": "number" }
+      },
+      "required": ["senderRole", "recipientsType", "message", "dateSent", "status", "smsCount"]
+    },
+    "leaderTransfer": {
+      "title": "Leader Transfer",
+      "description": "Transfer requests for leaders",
+      "type": "object",
+      "properties": {
+        "leaderId": { "type": "string" },
+        "leaderName": { "type": "string" },
+        "fromAssemblyId": { "type": "string" },
+        "toAssemblyId": { "type": "string" },
+        "dateInitiated": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["leaderId", "leaderName", "fromAssemblyId", "toAssemblyId", "dateInitiated", "status"]
+    },
+    "auditLog": {
+      "title": "Audit Log",
+      "description": "Administrative actions tracking",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string" },
+        "performedBy": { "type": "string" },
+        "role": { "type": "string" },
+        "description": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["action", "performedBy", "role", "description", "timestamp"]
+    }
+  },
+  "firestore": {
+    "assemblies": {
+      "schema": { "$ref": "#/entities/assembly" },
+      "description": "List of regional church assemblies"
+    },
+    "leaders": {
+      "schema": { "$ref": "#/entities/leader" },
+      "description": "Registered leaders associated with an assembly"
+    },
+    "attendance": {
+      "schema": { "$ref": "#/entities/attendanceRecord" },
+      "description": "Attendance history keyed by ID globally"
+    },
+    "finance": {
+      "schema": { "$ref": "#/entities/financeRecord" },
+      "description": "Financial ledger keyed by ID globally"
+    },
+    "pledges": {
+      "schema": { "$ref": "#/entities/pledge" },
+      "description": "Member pledges across the province"
+    },
+    "smsLogs": {
+      "schema": { "$ref": "#/entities/smsLog" },
+      "description": "Logs for bulk SMS triggers"
+    },
+    "transfers": {
+      "schema": { "$ref": "#/entities/leaderTransfer" },
+      "description": "Transfer requests between assemblies"
+    },
+    "auditLogs": {
+      "schema": { "$ref": "#/entities/auditLog" },
+      "description": "Administrative trail for accountability"
+    }
+  }
+}
